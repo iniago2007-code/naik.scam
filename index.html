@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ScamAware | AI Global Scam Detection Platform</title>
+
+  <meta name="description"
+    content="ScamAware helps detect phishing websites, scam links, malicious domains and suspicious URLs using intelligent analysis.">
+
+  <meta name="keywords" content="Scam, Phishing, Cyber Security, Link Checker, URL Scanner, Scam Detection">
+
+  <meta name="author" content="ScamAware">
+
+  <meta name="theme-color" content="#0f172a">
+
+
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+
+    <div class="logo">
+
+      <i class="fa-solid fa-shield-halved"></i>
+
+      <span>ScamAware</span>
+
+    </div>
+
+    <ul class="nav-links">
+
+      <li><a href="#">Home</a></li>
+
+      <li><a href="#scanner-form">Scanner</a></li>
+
+      <li><a href="#awareness">Awareness</a></li>
+
+      <li><a href="#faq">FAQ</a></li>
+
+      <li><a href="#footer">Contact</a></li>
+
+    </ul>
+
+    <div class="nav-buttons">
+
+      <button id="theme-toggle">
+
+        <i class="fa-solid fa-moon"></i>
+
+      </button>
+
+    </div>
+
+  </nav>
+
+
+  <header class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="floating-circle one"></div>
+
+    <div class="floating-circle two"></div>
+
+    <div class="floating-circle three"></div>
+
+    <div class="hero-content">
+
+      <p class="eyebrow">
+
+        🛡 AI Powered Cyber Security
+
+      </p>
+
+      <h1>
+
+        Protect Yourself From
+
+        <span>Online Scams</span>
+
+        Before You Click
+
+      </h1>
+
+      <p>
+
+        Analyze suspicious links instantly using intelligent scam detection,
+        country-aware analysis, phishing detection, SSL inspection,
+        and advanced risk scoring.
+
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#scanner-form" class="primary-btn">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          Scan URL
+
+        </a>
+
+        <a href="#awareness" class="secondary-btn">
+
+          <i class="fa-solid fa-book-open"></i>
+
+          Learn More
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <section class="trust-section">
+
+    <div class="trust-card">
+
+      <i class="fa-solid fa-lock"></i>
+
+      <h3>Secure Analysis</h3>
+
+      <p>
+
+        Your scanned URLs are analyzed securely.
+
+      </p>
+
+    </div>
+
+    <div class="trust-card">
+
+      <i class="fa-solid fa-earth-africa"></i>
+
+      <h3>Global Coverage</h3>
+
+      <p>
+
+        Supports analysis for 195+ countries.
+
+      </p>
+
+    </div>
+
+    <div class="trust-card">
+
+      <i class="fa-solid fa-bolt"></i>
+
+      <h3>Fast Detection</h3>
+
+      <p>
+
+        Receive results in seconds.
+
+      </p>
+
+    </div>
+
+    <div class="trust-card">
+
+      <i class="fa-solid fa-shield-virus"></i>
+
+      <h3>AI Scam Detection</h3>
+
+      <p>
+
+        Detect phishing, fake websites,
+        short links and suspicious domains.
+
+      </p>
+
+    </div>
+
+  </section>
+  =
+
+  <main class="container">
+
+    <section class="scanner-card">
+
+      <div class="scanner-header">
+
+        <div>
+
+          <h2>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Analyze a Suspicious Link
+          </h2>
+
+          <p>
+            Paste any website URL below. ScamAware will inspect it for
+            phishing indicators, suspicious patterns, fake domains,
+            SSL issues and other common scam techniques.
+          </p>
+
+        </div>
+
+      </div>
+
+      <form id="scanner-form" class="scanner-form">
+
+        <label for="url-input">
+          <i class="fa-solid fa-link"></i>
+          Website URL
+        </label>
+
+        <input id="url-input" type="url" placeholder="https://example.com" required>
+
+        <label for="country-select">
+          <i class="fa-solid fa-earth-africa"></i>
+          Country Context
+        </label>
+
+        <select id="country-select">
+
+          <option value="GLOBAL">
+            🌍 Loading countries...
+          </option>
+
+        </select>
+
+        <button type="submit" id="analyze-btn">
+
+          <i class="fa-solid fa-shield-halved"></i>
+
+          Inspect URL
+
+        </button>
+
+      </form>
+
+      <div id="loading" class="loading hidden">
+
+        <div class="loader"></div>
+
+        <h3>Scanning Website...</h3>
+
+        <p>
+          AI is checking domain reputation,
+          SSL certificate,
+          phishing indicators,
+          redirects,
+          malicious keywords
+          and scam patterns.
+        </p>
+
+      </div>
+
+      <section id="risk-meter" class="risk-meter hidden">
+
+        <h2>AI Risk Score</h2>
+
+        <div class="risk-bar">
+
+          <div id="risk-fill" class="risk-fill" style="width:0%;">
+          </div>
+
+        </div>
+
+        <div class="risk-labels">
+
+          <span>Safe</span>
+
+          <span>Suspicious</span>
+
+          <span>Danger</span>
+
+        </div>
+
+        <h3 id="risk-score">
+
+          Risk Score: 0%
+
+        </h3>
+
+      </section>
+
+      <section id="results" class="results hidden">
+
+        <div id="result-summary" class="result-summary">
+        </div>
+
+        <div id="result-details" class="result-details">
+        </div>
+
+        <div id="result-advice" class="result-advice">
+        </div>
+
+      </section>
+
+    </section>
+
+    <section class="history-section">
+
+      <div class="section-title">
+
+        <h2>
+          <i class="fa-solid fa-clock-rotate-left"></i>
+
+          Recent Scan History
+        </h2>
+
+        <p>
+          Quickly review the latest websites you inspected.
+        </p>
+
+      </div>
+
+      <div class="history-container">
+
+        <ul id="history-list">
+
+          <li>No scans yet.</li>
+
+        </ul>
+
+      </div>
+
+    </section>
+
+    <section class="info-grid">
+
+      <!-- Feature 1 -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-shield-virus"></i>
+        </div>
+
+        <h3>AI Scam Detection</h3>
+
+        <p>
+          Our intelligent scanner analyzes suspicious URLs using phishing
+          detection, malicious keyword matching, fake domain recognition,
+          SSL validation, and scam behavior analysis.
+        </p>
+
+        <ul>
+          <li>✔ Phishing Detection</li>
+          <li>✔ Fake Domain Analysis</li>
+          <li>✔ Malicious URL Detection</li>
+          <li>✔ Risk Score Calculation</li>
+        </ul>
+      </article>
+
+      <!-- Feature 2 -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-globe"></i>
+        </div>
+
+        <h3>Worldwide Protection</h3>
+
+        <p>
+          ScamAware supports users from every country with localized scam
+          detection and region-specific threat intelligence.
+        </p>
+
+        <ul>
+          <li>✔ 195+ Countries</li>
+          <li>✔ Local Scam Detection</li>
+          <li>✔ Country-Based Analysis</li>
+          <li>✔ Global Protection</li>
+        </ul>
+      </article>
+
+      <!-- Feature 3 -->
+      <article class="feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h3>Privacy First</h3>
+
+        <p>
+          We value your privacy. URL analysis is designed to minimize data
+          retention while providing detailed security insights.
+        </p>
+
+        <ul>
+          <li>✔ Secure Analysis</li>
+          <li>✔ Privacy Focused</li>
+          <li>✔ Fast Results</li>
+          <li>✔ Safe Browsing</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <section class="how-it-works">
+
+      <div class="section-title">
+        <h2>How ScamAware Works</h2>
+
+        <p>
+          Three simple steps to protect yourself from online scams.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <div class="step-number">1</div>
+
+          <i class="fa-solid fa-link"></i>
+
+          <h3>Paste a URL</h3>
+
+          <p>
+            Enter any suspicious website or link that you want to verify.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+
+          <i class="fa-solid fa-microchip"></i>
+
+          <h3>AI Analysis</h3>
+
+          <p>
+            ScamAware checks the URL against multiple security indicators
+            and scam detection rules.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+
+          <i class="fa-solid fa-circle-check"></i>
+
+          <h3>Get Results</h3>
+
+          <p>
+            Receive a detailed safety report, risk score, and recommendations.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="why-us">
+
+      <div class="section-title">
+        <h2>Why Choose ScamAware?</h2>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="why-card">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Lightning Fast</h3>
+          <p>Analyze suspicious links in just a few seconds.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fa-solid fa-user-shield"></i>
+          <h3>User Privacy</h3>
+          <p>Your scans remain secure and your privacy is respected.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fa-solid fa-network-wired"></i>
+          <h3>Advanced Detection</h3>
+          <p>Detect fake websites, phishing pages, redirects, and dangerous domains.</p>
+        </div>
+
+        <div class="why-card">
+          <i class="fa-solid fa-cloud"></i>
+          <h3>Cloud Powered</h3>
+          <p>Built to integrate with modern threat intelligence platforms.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="enterprise">
+
+      <div class="section-title">
+
+        <h2>Enterprise-Ready Security</h2>
+
+        <p>
+          Designed to scale from personal use to enterprise cybersecurity.
+        </p>
+
+      </div>
+
+      <div class="enterprise-grid">
+
+        <div class="enterprise-card">
+          <i class="fa-solid fa-server"></i>
+          <h3>Threat Intelligence APIs</h3>
+          <p>Connect with VirusTotal, Google Safe Browsing, and other security services.</p>
+        </div>
+
+        <div class="enterprise-card">
+          <i class="fa-solid fa-chart-line"></i>
+          <h3>Real-Time Monitoring</h3>
+          <p>Monitor new threats and suspicious websites as they appear.</p>
+        </div>
+
+        <div class="enterprise-card">
+          <i class="fa-solid fa-code"></i>
+          <h3>Developer Friendly</h3>
+          <p>Easy integration with custom APIs and backend systems.</p>
+        </div>
+
+        <div class="enterprise-card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Team Dashboard</h3>
+          <p>Future-ready architecture for business and organizational use.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="awareness-section" id="awareness">
+
+      <div class="section-title">
+
+        <h2>Stay Scam-Aware</h2>
+
+        <p class="section-subtitle">
+          Learn how scammers operate and protect yourself from cyber threats.
+        </p>
+
+      </div>
+
+      </div>
+
+      <section class="statistics-section">
+
+        <div class="section-title">
+          <h2>Global Cybercrime Statistics</h2>
+          <p>Cyber threats continue to grow every year. Stay informed and stay protected.</p>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <h3>4.7 Billion</h3>
+            <p>Phishing emails are estimated to be sent every day worldwide.</p>
+          </div>
+
+          <div class="stat-card">
+            <i class="fa-solid fa-link-slash"></i>
+            <h3>3.2 Million</h3>
+            <p>Suspicious and malicious links are detected every day.</p>
+          </div>
+
+          <div class="stat-card">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <h3>$12.5 Billion</h3>
+            <p>Estimated yearly losses caused by online scams and cybercrime.</p>
+          </div>
+
+          <div class="stat-card">
+            <i class="fa-solid fa-user-secret"></i>
+            <h3>1 in 4</h3>
+            <p>Internet users encounter at least one scam attempt every year.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="scam-types">
+
+        <div class="section-title">
+          <h2>Most Common Online Scams</h2>
+          <p>Learn how scammers trick people so you can recognize the warning signs.</p>
+        </div>
+
+        <div class="scam-grid">
+
+          <article class="scam-card">
+
+            <div class="scam-icon">
+              🎣
+            </div>
+
+            <h3>Phishing</h3>
+
+            <p>
+              Fake emails, login pages and websites designed to steal passwords,
+              banking information and personal details.
+            </p>
+
+            <ul>
+              <li>Urgent account warnings</li>
+              <li>Fake login pages</li>
+              <li>Requests to verify your account</li>
+            </ul>
+
+          </article>
+
+          <article class="scam-card">
+
+            <div class="scam-icon">
+              ❤️
+            </div>
+
+            <h3>Romance Scam</h3>
+
+            <p>
+              Criminals pretend to build relationships online before asking for
+              money or expensive gifts.
+            </p>
+
+            <ul>
+              <li>Falls in love quickly</li>
+              <li>Never meets in person</li>
+              <li>Needs emergency money</li>
+            </ul>
+
+          </article>
+
+          <article class="scam-card">
+
+            <div class="scam-icon">
+              🎁
+            </div>
+
+            <h3>Prize Scam</h3>
+
+            <p>
+              Fake lotteries, giveaways and prizes that require payments before
+              you can supposedly claim them.
+            </p>
+
+            <ul>
+              <li>You never entered</li>
+              <li>Pay a processing fee</li>
+              <li>Guaranteed winnings</li>
+            </ul>
+
+          </article>
+
+          <article class="scam-card">
+
+            <div class="scam-icon">
+              📱
+            </div>
+
+            <h3>Tech Support Scam</h3>
+
+            <p>
+              Fake virus alerts that convince victims to install malware or give
+              remote access to scammers.
+            </p>
+
+            <ul>
+              <li>Pop-up warnings</li>
+              <li>Unexpected phone calls</li>
+              <li>Remote desktop requests</li>
+            </ul>
+
+          </article>
+
+          <article class="scam-card">
+
+            <div class="scam-icon">
+              💳
+            </div>
+
+            <h3>Credit Card Fraud</h3>
+
+            <p>
+              Stolen payment information used for unauthorized purchases and
+              account takeovers.
+            </p>
+
+            <ul>
+              <li>Unknown charges</li>
+              <li>Compromised card details</li>
+              <li>Suspicious purchases</li>
+            </ul>
+
+          </article>
+
+          <article class="scam-card">
+
+            <div class="scam-icon">
+              🪙
+            </div>
+
+            <h3>Crypto Scam</h3>
+
+            <p>
+              Fake cryptocurrency investments promising guaranteed profits with
+              little or no risk.
+            </p>
+
+            <ul>
+              <li>Guaranteed returns</li>
+              <li>Celebrity impersonation</li>
+              <li>Fake exchanges</li>
+            </ul>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="tips-section">
+
+        <div class="section-title">
+          <h2>Protect Yourself Online</h2>
+          <p>Simple habits that dramatically reduce your risk.</p>
+        </div>
+
+        <div class="tips-grid">
+
+          <div class="tip-card">
+            <span class="tip-number">01</span>
+            <h3>Inspect Every Link</h3>
+            <p>Hover over links before clicking and check the real website address.</p>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-number">02</span>
+            <h3>Create Strong Passwords</h3>
+            <p>Use unique passwords for every account and store them in a password manager.</p>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-number">03</span>
+            <h3>Enable Two-Factor Authentication</h3>
+            <p>Protect your important accounts with an extra verification step.</p>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-number">04</span>
+            <h3>Update Your Devices</h3>
+            <p>Install software updates promptly to fix known security vulnerabilities.</p>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-number">05</span>
+            <h3>Verify HTTPS</h3>
+            <p>Look for HTTPS and verify the website before entering sensitive information.</p>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-number">06</span>
+            <h3>Monitor Your Accounts</h3>
+            <p>Review your bank statements and enable fraud alerts whenever available.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="warning-banner">
+
+        <div class="warning-content">
+
+          <i class="fa-solid fa-triangle-exclamation"></i>
+
+          <div>
+
+            <h2>Think Before You Click</h2>
+
+            <p>
+              If a message creates panic, promises instant wealth,
+              or asks for personal information,
+              stop and verify it before taking action.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- RED FLAGS -->
+
+      <section class="red-flags-section">
+
+        <div class="section-title">
+          <h2>🚩 Red Flags You Should Never Ignore</h2>
+
+          <p>
+            Most online scams have warning signs. Learning them can help
+            you avoid becoming a victim.
+          </p>
+        </div>
+
+        <div class="red-flags-grid">
+
+          <div class="flag-card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Creates Urgency</h3>
+            <p>
+              "Act now!" or "Your account will be suspended today!"
+            </p>
+          </div>
+
+          <div class="flag-card">
+            <i class="fa-solid fa-user-lock"></i>
+            <h3>Requests Personal Information</h3>
+            <p>
+              Legitimate companies never ask for passwords,
+              OTPs or PINs by email or text.
+            </p>
+          </div>
+
+          <div class="flag-card">
+            <i class="fa-solid fa-link-slash"></i>
+            <h3>Strange Website Address</h3>
+            <p>
+              Misspelled domains, random letters,
+              or suspicious extensions like .xyz or .top.
+            </p>
+          </div>
+
+          <div class="flag-card">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <h3>Too Good To Be True</h3>
+            <p>
+              Guaranteed profits, free money,
+              or unbelievable investment opportunities.
+            </p>
+          </div>
+
+          <div class="flag-card">
+            <i class="fa-solid fa-language"></i>
+            <h3>Poor Grammar</h3>
+            <p>
+              Numerous spelling mistakes and awkward language
+              often indicate a scam.
+            </p>
+          </div>
+
+          <div class="flag-card">
+            <i class="fa-solid fa-gift"></i>
+            <h3>Unexpected Prize</h3>
+            <p>
+              Winning a prize or lottery you never entered
+              is almost always fraudulent.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="help-section">
+
+        <div class="section-title">
+
+          <h2>If You've Been Scammed</h2>
+
+          <p>
+            Act quickly. Taking the right steps immediately can reduce
+            financial loss and protect your accounts.
+          </p>
+
+        </div>
+
+        <div class="help-grid">
+
+          <div class="help-card">
+
+            <i class="fa-solid fa-key"></i>
+
+            <h3>Change Passwords</h3>
+
+            <p>
+              Update passwords for affected accounts immediately
+              and enable Two-Factor Authentication.
+            </p>
+
+          </div>
+
+          <div class="help-card">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <h3>Contact Your Bank</h3>
+
+            <p>
+              Freeze your card, report suspicious transactions,
+              and request a replacement if necessary.
+            </p>
+
+          </div>
+
+          <div class="help-card">
+
+            <i class="fa-solid fa-flag"></i>
+
+            <h3>Report The Scam</h3>
+
+            <p>
+              Report phishing emails, fake websites,
+              and online fraud to the appropriate authorities.
+            </p>
+
+          </div>
+
+          <div class="help-card">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>Monitor Your Accounts</h3>
+
+            <p>
+              Watch your bank accounts, credit cards,
+              and email for suspicious activity.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="latest-threats">
+
+        <div class="section-title">
+
+          <h2>Latest Scam Trends</h2>
+
+          <p>
+            Criminals constantly invent new scams.
+            Stay informed about common threats.
+          </p>
+
+        </div>
+
+        <div class="threat-grid">
+
+          <div class="threat-card">
